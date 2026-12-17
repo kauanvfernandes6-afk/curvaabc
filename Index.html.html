@@ -1,0 +1,1132 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desafio Curva ABC: Mestre da Logística</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #0f172a, #020617 65%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass {
+      background: rgba(30, 41, 59, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .btn-abc-a {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      box-shadow: 0 4px 14px rgba(244, 63, 94, 0.35);
+    }
+    .btn-abc-a:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    .btn-abc-b {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+    .btn-abc-b:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    .btn-abc-c {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+    .btn-abc-c:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    .pulse-soft {
+      animation: pulseSoft 2.4s ease-in-out infinite;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.25); }
+      50% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+    }
+
+    .pop-in {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5 md:p-6 flex flex-col items-center">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden max-w-sm rounded-xl px-4 py-3 shadow-2xl border transition-all duration-300 text-sm font-semibold"></div>
+
+  <!-- App Container -->
+  <div class="w-full max-w-6xl space-y-4">
+
+    <!-- Header HUD -->
+    <header class="glass rounded-2xl px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shrink-0">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">Desafio Curva ABC</h1>
+          <p class="text-[11px] sm:text-xs text-slate-400 font-medium">Mestre da Logística & Gestão de Estoques</p>
+        </div>
+      </div>
+
+      <!-- Live Stats -->
+      <div class="flex items-center gap-2 sm:gap-4 flex-wrap">
+        <div id="hudStats" class="hidden items-center gap-2 sm:gap-3">
+          <div class="glass-card rounded-xl px-3 py-1.5 text-center min-w-[72px]">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Pontos</div>
+            <div id="scoreVal" class="text-sm sm:text-base font-extrabold text-sky-400">0</div>
+          </div>
+          <div class="glass-card rounded-xl px-3 py-1.5 text-center min-w-[68px]">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Combo</div>
+            <div id="comboVal" class="text-sm sm:text-base font-extrabold text-amber-400">x1</div>
+          </div>
+          <div class="glass-card rounded-xl px-3 py-1.5 text-center min-w-[72px]">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Rodada</div>
+            <div id="roundVal" class="text-sm sm:text-base font-extrabold text-emerald-400">1/3</div>
+          </div>
+        </div>
+
+        <button id="qrOpenBtn" type="button" title="Compartilhar / QR Code" class="glass-card hover:bg-slate-800/80 transition px-3 py-2 rounded-xl text-sky-300 hover:text-sky-200 flex items-center gap-1.5 text-xs font-bold border border-sky-500/30">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z" />
+          </svg>
+          <span class="hidden sm:inline">QR Code</span>
+        </button>
+
+        <button id="soundToggle" type="button" title="Ativar/Desativar Som" class="glass-card hover:bg-slate-800/80 transition p-2.5 rounded-xl text-slate-300 hover:text-white">
+          <svg id="soundIconOn" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+          <svg id="soundIconOff" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Screen Area -->
+    <main id="appMain" class="w-full">
+
+      <!-- 1. WELCOME SCREEN -->
+      <section id="welcomeScreen" class="glass rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl pop-in space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-sky-300">
+            Princípio de Pareto • 80/20
+          </span>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
+            Domine a <span class="bg-gradient-to-r from-rose-400 via-amber-300 to-emerald-400 bg-clip-text text-transparent">Curva ABC</span> na Prática
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Classifique estoques reais, analise o gráfico de Pareto em tempo real e tome decisões estratégicas de Supply Chain para se tornar um <strong class="text-white">Diretor de Logística</strong>.
+          </p>
+        </div>
+
+        <!-- Legend Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl p-5 bg-rose-500/10 border border-rose-500/30 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-500 text-white text-xs font-extrabold">CLASSE A</span>
+              <span class="text-rose-300 text-xs font-bold">Alta Prioridade</span>
+            </div>
+            <div class="text-2xl font-black text-white">~80% <span class="text-sm font-medium text-rose-200">do valor</span></div>
+            <p class="text-xs text-slate-300 leading-relaxed">Geralmente ~20% dos itens. Exigem controle rigoroso, contagem cíclica frequente e estoque de segurança enxuto.</p>
+          </div>
+
+          <div class="rounded-2xl p-5 bg-amber-500/10 border border-amber-500/30 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">CLASSE B</span>
+              <span class="text-amber-300 text-xs font-bold">Média Prioridade</span>
+            </div>
+            <div class="text-2xl font-black text-white">~15% <span class="text-sm font-medium text-amber-200">do valor</span></div>
+            <p class="text-xs text-slate-300 leading-relaxed">Geralmente ~30% dos itens. Controle intermediário com revisões periódicas e ponto de pedido automatizado.</p>
+          </div>
+
+          <div class="rounded-2xl p-5 bg-emerald-500/10 border border-emerald-500/30 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-xs font-extrabold">CLASSE C</span>
+              <span class="text-emerald-300 text-xs font-bold">Baixa Prioridade</span>
+            </div>
+            <div class="text-2xl font-black text-white">~5% <span class="text-sm font-medium text-emerald-200">do valor</span></div>
+            <p class="text-xs text-slate-300 leading-relaxed">Geralmente ~50% dos itens. Controle simplificado e maior estoque de segurança com baixo impacto no capital.</p>
+          </div>
+        </div>
+
+        <!-- Difficulty / Start -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button id="btnStartNormal" type="button" class="pulse-soft w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-base shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+            <span>Iniciar Missão Logística</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <label class="flex items-center gap-2 cursor-pointer glass-card px-4 py-3 rounded-xl hover:bg-slate-800/80 transition">
+              <input id="showHintToggle" type="checkbox" checked class="accent-sky-500 w-4 h-4 rounded" />
+              <span class="font-medium text-slate-200">Mostrar % Acumulado (Modo Guiado)</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. GAMEPLAY SCREEN -->
+      <section id="gameScreen" class="hidden space-y-4 pop-in">
+        <!-- Round Banner + Progress -->
+        <div class="glass rounded-2xl p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="scenarioBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">Cenário 1</span>
+              <span id="phaseBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-400/30">Fase 1: Classificação</span>
+            </div>
+            <h2 id="scenarioTitle" class="text-lg sm:text-xl font-extrabold text-white mt-1">E-commerce de Eletrônicos</h2>
+          </div>
+
+          <div class="w-full sm:w-56 space-y-1">
+            <div class="flex justify-between text-[11px] font-semibold text-slate-300">
+              <span>Progresso da Rodada</span>
+              <span id="progressText">0/6</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-slate-800 overflow-hidden border border-slate-700">
+              <div id="progressBar" class="h-full w-0 bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300 rounded-full"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Grid: Interactive Panel + Pareto Chart -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+          <!-- Left Column (7 cols): Classification Table OR Strategic Quiz -->
+          <div class="lg:col-span-7 space-y-4">
+
+            <!-- Phase 1: Classification -->
+            <div id="phaseClassify" class="glass rounded-2xl p-4 sm:p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold text-white">Classifique os Itens do Estoque</h3>
+                  <p class="text-xs text-slate-400">Os itens estão embaralhados! Analise o valor anual e o % acumulado. Regra: <span class="text-rose-300 font-semibold">A ≤ 80%</span> • <span class="text-amber-300 font-semibold">B ≤ 95%</span> • <span class="text-emerald-300 font-semibold">C &gt; 95%</span></p>
+                </div>
+                <div class="text-xs font-bold text-slate-300 bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700">
+                  Total: <span id="totalAnnualVal" class="text-sky-300">R$ 0</span>
+                </div>
+              </div>
+
+              <div id="itemsList" class="space-y-2.5">
+                <!-- Items injected dynamically -->
+              </div>
+
+              <div id="phase1CompleteBar" class="hidden pt-2 flex justify-end">
+                <button id="btnGoToQuiz" type="button" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+                  <span>Avançar para Decisão Estratégica</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Phase 2: Strategic Quiz -->
+            <div id="phaseQuiz" class="hidden glass rounded-2xl p-5 sm:p-6 space-y-5 pop-in">
+              <div class="space-y-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Desafio de Gestão</span>
+                <h3 id="quizQuestion" class="text-base sm:text-lg font-extrabold text-white leading-snug">
+                  Carregando pergunta...
+                </h3>
+              </div>
+
+              <div id="quizOptions" class="space-y-2.5">
+                <!-- Options injected dynamically -->
+              </div>
+
+              <div id="quizFeedback" class="hidden rounded-xl p-4 text-sm leading-relaxed border"></div>
+
+              <div class="flex justify-end">
+                <button id="btnNextRound" type="button" class="hidden px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+                  <span id="btnNextRoundText">Próximo Cenário</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column (5 cols): Live Pareto Chart -->
+          <div class="lg:col-span-5 glass rounded-2xl p-4 sm:p-5 space-y-3 lg:sticky lg:top-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-white">Gráfico de Pareto (Curva ABC)</h3>
+                <p class="text-[11px] text-slate-400">Barras = Valor Anual • Linha = % Acumulado</p>
+              </div>
+              <div class="flex items-center gap-1.5 text-[10px] font-bold">
+                <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">A</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">B</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">C</span>
+              </div>
+            </div>
+
+            <div class="w-full h-64 sm:h-72 rounded-xl bg-slate-950/60 border border-slate-800 p-2">
+              <canvas id="paretoCanvas"></canvas>
+            </div>
+
+            <!-- Live Class Breakdown -->
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <div class="rounded-xl bg-rose-500/10 border border-rose-500/25 p-2.5 text-center">
+                <div class="text-[10px] font-bold text-rose-300 uppercase">Classe A</div>
+                <div id="statCountA" class="text-sm font-extrabold text-white">0 itens</div>
+              </div>
+              <div class="rounded-xl bg-amber-500/10 border border-amber-500/25 p-2.5 text-center">
+                <div class="text-[10px] font-bold text-amber-300 uppercase">Classe B</div>
+                <div id="statCountB" class="text-sm font-extrabold text-white">0 itens</div>
+              </div>
+              <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/25 p-2.5 text-center">
+                <div class="text-[10px] font-bold text-emerald-300 uppercase">Classe C</div>
+                <div id="statCountC" class="text-sm font-extrabold text-white">0 itens</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. RESULT SCREEN -->
+      <section id="resultScreen" class="hidden glass rounded-3xl p-6 sm:p-10 shadow-2xl pop-in text-center space-y-6">
+        <div class="space-y-2">
+          <div id="rankIcon" class="text-6xl">🏆</div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider">Missão Concluída</span>
+          <h2 id="rankTitle" class="text-3xl sm:text-4xl font-black text-white">Diretor de Supply Chain</h2>
+          <p id="rankDesc" class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+            Você completou todos os cenários da Curva ABC!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-xs text-slate-400 font-semibold uppercase">Pontuação Final</div>
+            <div id="finalScore" class="text-2xl sm:text-3xl font-black text-sky-400 mt-1">0</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-xs text-slate-400 font-semibold uppercase">Acuracidade</div>
+            <div id="finalAccuracy" class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1">0%</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-xs text-slate-400 font-semibold uppercase">Maior Combo</div>
+            <div id="finalMaxCombo" class="text-2xl sm:text-3xl font-black text-amber-400 mt-1">x1</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button id="btnPlayAgain" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-base shadow-xl transition transform hover:-translate-y-0.5">
+            Jogar Novamente
+          </button>
+          <button id="qrOpenBtnResults" type="button" class="w-full sm:w-auto px-6 py-4 rounded-2xl glass-card hover:bg-slate-800/80 border border-sky-500/40 text-sky-300 font-extrabold text-base shadow-xl transition flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z" />
+            </svg>
+            <span>Compartilhar / QR Code</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- QR Code Share Modal -->
+  <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="glass w-full max-w-md rounded-3xl p-6 shadow-2xl border border-slate-700/80 pop-in space-y-5 relative">
+      <button id="qrCloseBtn" type="button" title="Fechar" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="space-y-1 pr-8">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[10px] font-bold uppercase tracking-wider">Exportar & Compartilhar</span>
+        <h3 class="text-xl font-black text-white">QR Code do Jogo</h3>
+        <p class="text-xs text-slate-400">Escaneie para acessar o <strong class="text-slate-200">Desafio Curva ABC</strong> ou cole um link público personalizado abaixo.</p>
+      </div>
+
+      <div class="flex flex-col items-center justify-center bg-white rounded-2xl p-4 shadow-inner mx-auto w-fit">
+        <div id="qrcodeContainer" class="flex items-center justify-center"></div>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="qrUrlInput" class="block text-xs font-bold text-slate-300">Link de Acesso</label>
+        <input id="qrUrlInput" type="url" placeholder="https://..." class="w-full rounded-xl bg-slate-950/80 border border-slate-700 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="qrCopyBtn" type="button" class="px-4 py-3 rounded-xl glass-card hover:bg-slate-800 border border-slate-600 text-slate-200 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+          </svg>
+          <span>Copiar Link</span>
+        </button>
+        <button id="qrDownloadBtn" type="button" class="px-4 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span>Baixar PNG</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // AUDIO ENGINE (Web Audio API - Zero external dependencies)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playTone(freq, duration = 0.14, type = 'sine', volume = 0.08) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // Silently ignore audio errors
+      }
+    }
+
+    function playSuccess() {
+      playTone(523.25, 0.1, 'triangle', 0.09);
+      setTimeout(() => playTone(659.25, 0.14, 'triangle', 0.09), 70);
+      setTimeout(() => playTone(783.99, 0.2, 'triangle', 0.08), 140);
+    }
+
+    function playError() {
+      playTone(220, 0.18, 'sawtooth', 0.06);
+      setTimeout(() => playTone(185, 0.22, 'sawtooth', 0.06), 110);
+    }
+
+    function playClick() {
+      playTone(440, 0.06, 'sine', 0.05);
+    }
+
+    // =========================================================================
+    // GAME DATA: SCENARIOS & STRATEGIC QUIZ
+    // =========================================================================
+    const SCENARIOS = [
+      {
+        title: "E-commerce de Eletrônicos",
+        badge: "Cenário 1 • Varejo Tech",
+        items: [
+          { name: "Smartphone Pro 256GB", price: 4200, qty: 120 },
+          { name: "Notebook Ultrafino i7", price: 5400, qty: 65 },
+          { name: "Smart TV 55\" 4K", price: 2800, qty: 42 },
+          { name: "Fone Bluetooth TWS", price: 250, qty: 240 },
+          { name: "Cabo USB-C Trançado", price: 35, qty: 650 },
+          { name: "Película de Vidro 3D", price: 15, qty: 900 }
+        ],
+        quiz: {
+          question: "No E-commerce de Eletrônicos, qual classe exige contagem cíclica mais rigorosa e menor estoque de segurança para não imobilizar capital?",
+          options: [
+            { text: "Classe A (ex: Smartphones e Notebooks), pois concentram a maior parte do valor.", correct: true },
+            { text: "Classe C (ex: Películas e Cabos), pois possuem o maior volume de unidades.", correct: false },
+            { text: "Classe B e C igualmente, pois têm maior giro diário.", correct: false }
+          ],
+          explanation: "Exato! Itens da Classe A representam ~80% do valor financeiro investido em estoque. Qualquer erro de acuracidade ou excesso neles gera grande impacto no fluxo de caixa."
+        }
+      },
+      {
+        title: "Farmácia Central",
+        badge: "Cenário 2 • Saúde",
+        items: [
+          { name: "Insulina Recombinante", price: 210, qty: 950 },
+          { name: "Imunoterápico Especial", price: 1400, qty: 110 },
+          { name: "Antibiótico Ampla Ação", price: 65, qty: 600 },
+          { name: "Vitamina D3 2000UI", price: 42, qty: 480 },
+          { name: "Soro Fisiológico 500ml", price: 9, qty: 1100 },
+          { name: "Gaze Estéril Pacote", price: 4, qty: 1600 }
+        ],
+        quiz: {
+          question: "Para evitar falta de suprimentos simples (como gaze ou soro) sem comprometer o orçamento, qual estratégia é ideal para a Classe C?",
+          options: [
+            { text: "Reduzir o estoque ao mínimo possível e comprar todo dia.", correct: false },
+            { text: "Manter um estoque de segurança maior com compras em lotes mais espaçados.", correct: true },
+            { text: "Fazer auditoria manual diária em cada unidade de gaze.", correct: false }
+          ],
+          explanation: "Perfeito! Como a Classe C representa cerca de apenas 5% do valor total, manter uma folga maior no estoque custa pouco e reduz drasticamente o risco de ruptura e o tempo gasto com pedidos."
+        }
+      },
+      {
+        title: "Distribuidora de Autopeças",
+        badge: "Cenário 3 • Automotivo",
+        items: [
+          { name: "Kit Embreagem Completo", price: 980, qty: 260 },
+          { name: "Alternador 12V Original", price: 1250, qty: 140 },
+          { name: "Jogo de Amortecedores", price: 720, qty: 75 },
+          { name: "Filtro de Óleo Sintético", price: 48, qty: 580 },
+          { name: "Lâmpada Farol H4", price: 22, qty: 720 },
+          { name: "Arruela de Vedação", price: 2.5, qty: 2800 }
+        ],
+        quiz: {
+          question: "O que define a classificação de um item na Curva ABC segundo o Princípio de Pareto?",
+          options: [
+            { text: "Apenas o preço unitário mais alto do catálogo.", correct: false },
+            { text: "O valor total de consumo (Preço Unitário × Demanda Anual) e sua participação acumulada.", correct: true },
+            { text: "O peso físico e o espaço ocupado no galpão.", correct: false }
+          ],
+          explanation: "Correto! Um item barato com altíssima demanda pode superar um item caro que vende pouco. Por isso sempre calculamos Valor Anual = Preço Unitário × Demanda."
+        }
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let state = {
+      roundIndex: 0,
+      score: 0,
+      combo: 1,
+      maxCombo: 1,
+      totalAttempts: 0,
+      correctAttempts: 0,
+      showHints: true,
+      currentItems: [], // { name, price, qty, total, pct, cumPct, expectedClass, userClass, status }
+      displayOrder: [], // shuffled indices into currentItems for Phase 1 challenge
+      totalValue: 0,
+      quizAnswered: false
+    };
+
+    // DOM Elements
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const gameScreen = document.getElementById('gameScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const hudStats = document.getElementById('hudStats');
+    const scoreVal = document.getElementById('scoreVal');
+    const comboVal = document.getElementById('comboVal');
+    const roundVal = document.getElementById('roundVal');
+    const scenarioBadge = document.getElementById('scenarioBadge');
+    const phaseBadge = document.getElementById('phaseBadge');
+    const scenarioTitle = document.getElementById('scenarioTitle');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    const itemsList = document.getElementById('itemsList');
+    const totalAnnualVal = document.getElementById('totalAnnualVal');
+    const phaseClassify = document.getElementById('phaseClassify');
+    const phaseQuiz = document.getElementById('phaseQuiz');
+    const phase1CompleteBar = document.getElementById('phase1CompleteBar');
+    const quizQuestion = document.getElementById('quizQuestion');
+    const quizOptions = document.getElementById('quizOptions');
+    const quizFeedback = document.getElementById('quizFeedback');
+    const btnNextRound = document.getElementById('btnNextRound');
+    const btnNextRoundText = document.getElementById('btnNextRoundText');
+    const paretoCanvas = document.getElementById('paretoCanvas');
+    const toast = document.getElementById('toast');
+
+    // Currency Formatter
+    const fmtBRL = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+
+    function showToast(msg, type = 'success') {
+      toast.textContent = msg;
+      toast.className = `fixed top-4 right-4 z-50 max-w-sm rounded-xl px-4 py-3 shadow-2xl border transition-all duration-300 text-sm font-semibold pop-in ${
+        type === 'success'
+          ? 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200'
+          : 'bg-rose-950/95 border-rose-500/60 text-rose-200'
+      }`;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // INITIALIZATION & ROUND SETUP
+    // =========================================================================
+    function startGame() {
+      playClick();
+      state.roundIndex = 0;
+      state.score = 0;
+      state.combo = 1;
+      state.maxCombo = 1;
+      state.totalAttempts = 0;
+      state.correctAttempts = 0;
+      state.showHints = document.getElementById('showHintToggle').checked;
+
+      welcomeScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      gameScreen.classList.remove('hidden');
+      hudStats.classList.remove('hidden');
+      hudStats.classList.add('flex');
+
+      loadRound(0);
+    }
+
+    function computeABC(rawItems) {
+      // Calculate annual value and sort descending
+      const computed = rawItems.map(item => ({
+        ...item,
+        total: item.price * item.qty,
+        userClass: null,
+        status: 'pending'
+      })).sort((a, b) => b.total - a.total);
+
+      const grandTotal = computed.reduce((acc, it) => acc + it.total, 0);
+      let runningPct = 0;
+
+      computed.forEach(it => {
+        it.pct = (it.total / grandTotal) * 100;
+        runningPct += it.pct;
+        it.cumPct = runningPct;
+
+        // Mesma regra exibida na tela: A ≤ 80% • B ≤ 95% • C > 95%
+        // (pequena tolerância evita erro de ponto flutuante nos limites)
+        const EPS = 0.0001;
+        if (it.cumPct <= 80 + EPS) {
+          it.expectedClass = 'A';
+        } else if (it.cumPct <= 95 + EPS) {
+          it.expectedClass = 'B';
+        } else {
+          it.expectedClass = 'C';
+        }
+      });
+
+      return { computed, grandTotal };
+    }
+
+    function loadRound(idx) {
+      const scenario = SCENARIOS[idx];
+      const { computed, grandTotal } = computeABC(scenario.items);
+
+      state.currentItems = computed;
+      state.displayOrder = shuffleArray(computed.map((_, i) => i));
+      state.totalValue = grandTotal;
+      state.quizAnswered = false;
+
+      scenarioBadge.textContent = scenario.badge;
+      phaseBadge.textContent = "Fase 1: Classificação";
+      scenarioTitle.textContent = scenario.title;
+      totalAnnualVal.textContent = fmtBRL(grandTotal);
+
+      phaseClassify.classList.remove('hidden');
+      phaseQuiz.classList.add('hidden');
+      phase1CompleteBar.classList.add('hidden');
+
+      updateHUD();
+      renderItems();
+      resizeAndDrawChart();
+    }
+
+    function updateHUD() {
+      scoreVal.textContent = state.score;
+      comboVal.textContent = `x${state.combo}`;
+      roundVal.textContent = `${state.roundIndex + 1}/${SCENARIOS.length}`;
+
+      const doneCount = state.currentItems.filter(i => i.status === 'correct').length;
+      const totalCount = state.currentItems.length;
+      progressText.textContent = `${doneCount}/${totalCount}`;
+      progressBar.style.width = `${(doneCount / totalCount) * 100}%`;
+
+      document.getElementById('statCountA').textContent = `${state.currentItems.filter(i => i.userClass === 'A').length} itens`;
+      document.getElementById('statCountB').textContent = `${state.currentItems.filter(i => i.userClass === 'B').length} itens`;
+      document.getElementById('statCountC').textContent = `${state.currentItems.filter(i => i.userClass === 'C').length} itens`;
+    }
+
+    function renderItems() {
+      itemsList.innerHTML = '';
+
+      state.displayOrder.forEach((index) => {
+        const item = state.currentItems[index];
+        const card = document.createElement('div');
+        card.id = `item-card-${index}`;
+
+        let borderClass = 'border-slate-700/80 bg-slate-900/60';
+        let badgeHtml = '';
+
+        if (item.status === 'correct') {
+          if (item.userClass === 'A') {
+            borderClass = 'border-rose-500/60 bg-rose-500/10';
+            badgeHtml = `<span class="px-2.5 py-1 rounded-lg bg-rose-500 text-white text-xs font-black">Classe A ✓</span>`;
+          } else if (item.userClass === 'B') {
+            borderClass = 'border-amber-500/60 bg-amber-500/10';
+            badgeHtml = `<span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-black">Classe B ✓</span>`;
+          } else {
+            borderClass = 'border-emerald-500/60 bg-emerald-500/10';
+            badgeHtml = `<span class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-xs font-black">Classe C ✓</span>`;
+          }
+        }
+
+        const hintHtml = state.showHints
+          ? `<span class="text-sky-300 font-bold">Acumulado: ${item.cumPct.toFixed(1)}%</span>`
+          : `<span class="text-slate-400">Part.: ${item.pct.toFixed(1)}%</span>`;
+
+        card.className = `rounded-2xl border p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all duration-200 ${borderClass}`;
+
+        card.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span title="Posição no gráfico de Pareto" class="min-w-[1.5rem] h-5 px-1 rounded-md bg-slate-800 text-[11px] font-bold text-slate-400 flex items-center justify-center">#${index + 1}</span>
+              <h4 class="font-bold text-sm sm:text-base text-white">${item.name}</h4>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] sm:text-xs text-slate-400">
+              <span>Unit.: <strong class="text-slate-200">${fmtBRL(item.price)}</strong></span>
+              <span>Qtd/ano: <strong class="text-slate-200">${item.qty.toLocaleString('pt-BR')}</strong></span>
+              <span>Total: <strong class="text-white">${fmtBRL(item.total)}</strong></span>
+              ${hintHtml}
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${
+              item.status === 'correct'
+                ? badgeHtml
+                : `
+                  <button type="button" onclick="classifyItem(${index}, 'A')" class="btn-abc-a px-3.5 py-2 rounded-xl text-xs font-black text-white transition">A</button>
+                  <button type="button" onclick="classifyItem(${index}, 'B')" class="btn-abc-b px-3.5 py-2 rounded-xl text-xs font-black text-slate-950 transition">B</button>
+                  <button type="button" onclick="classifyItem(${index}, 'C')" class="btn-abc-c px-3.5 py-2 rounded-xl text-xs font-black text-slate-950 transition">C</button>
+                `
+            }
+          </div>
+        `;
+
+        itemsList.appendChild(card);
+      });
+    }
+
+    window.classifyItem = function(index, chosenClass) {
+      const item = state.currentItems[index];
+      if (!item || item.status === 'correct') return;
+
+      state.totalAttempts++;
+      const card = document.getElementById(`item-card-${index}`);
+
+      if (chosenClass === item.expectedClass) {
+        playSuccess();
+        item.status = 'correct';
+        item.userClass = chosenClass;
+        state.correctAttempts++;
+        const gained = 100 * state.combo;
+        state.score += gained;
+        // O maior combo é o multiplicador efetivamente usado neste acerto
+        state.maxCombo = Math.max(state.maxCombo, state.combo);
+        state.combo = Math.min(state.combo + 1, 5);
+
+        showToast(`Correto! ${item.name} → Classe ${chosenClass} (+${gained} pts)`, 'success');
+        updateHUD();
+        renderItems();
+        resizeAndDrawChart();
+
+        // Check if Phase 1 complete
+        if (state.currentItems.every(i => i.status === 'correct')) {
+          phase1CompleteBar.classList.remove('hidden');
+        }
+      } else {
+        playError();
+        state.combo = 1;
+        updateHUD();
+        if (card) {
+          card.classList.remove('shake');
+          void card.offsetWidth;
+          card.classList.add('shake');
+        }
+        // No modo sem dicas, não revela o % acumulado na mensagem de erro
+        const dica = state.showHints
+          ? `Revise o % acumulado (${item.cumPct.toFixed(1)}%).`
+          : 'Revise o valor e a participação do item no total.';
+        showToast(`Quase! ${dica} Tente novamente!`, 'error');
+      }
+    };
+
+    // =========================================================================
+    // PHASE 2: STRATEGIC QUIZ
+    // =========================================================================
+    // Fisher-Yates shuffle to randomize quiz answer options
+    function shuffleArray(array) {
+      const arr = array.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function openQuizPhase() {
+      playClick();
+      const scenario = SCENARIOS[state.roundIndex];
+      phaseBadge.textContent = "Fase 2: Decisão Estratégica";
+      phaseClassify.classList.add('hidden');
+      phaseQuiz.classList.remove('hidden');
+      quizFeedback.classList.add('hidden');
+      btnNextRound.classList.add('hidden');
+      state.quizAnswered = false;
+
+      quizQuestion.textContent = scenario.quiz.question;
+      quizOptions.innerHTML = '';
+
+      const shuffledOptions = shuffleArray(scenario.quiz.options);
+
+      shuffledOptions.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left rounded-xl p-4 glass-card hover:bg-slate-800/90 border border-slate-700 hover:border-sky-400/60 transition text-sm text-slate-200 font-medium flex items-start gap-3';
+        btn.innerHTML = `
+          <span class="w-6 h-6 rounded-lg bg-slate-800 text-xs font-bold text-sky-300 flex items-center justify-center shrink-0">${String.fromCharCode(65 + i)}</span>
+          <span>${opt.text}</span>
+        `;
+        btn.onclick = () => answerQuiz(btn, opt.correct, scenario.quiz.explanation);
+        quizOptions.appendChild(btn);
+      });
+    }
+
+    function answerQuiz(btnEl, isCorrect, explanation) {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+      state.totalAttempts++;
+
+      const allBtns = quizOptions.querySelectorAll('button');
+      allBtns.forEach(b => b.disabled = true);
+
+      if (isCorrect) {
+        playSuccess();
+        state.correctAttempts++;
+        const bonus = 250;
+        state.score += bonus;
+        btnEl.classList.remove('border-slate-700');
+        btnEl.classList.add('border-emerald-500', 'bg-emerald-500/15', 'text-emerald-100');
+        quizFeedback.className = 'rounded-xl p-4 text-sm leading-relaxed border border-emerald-500/40 bg-emerald-500/10 text-emerald-200';
+        quizFeedback.innerHTML = `<strong>Excelente! (+${bonus} pts)</strong> ${explanation}`;
+      } else {
+        playError();
+        state.combo = 1;
+        btnEl.classList.remove('border-slate-700');
+        btnEl.classList.add('border-rose-500', 'bg-rose-500/15', 'text-rose-100');
+        quizFeedback.className = 'rounded-xl p-4 text-sm leading-relaxed border border-rose-500/40 bg-rose-500/10 text-rose-200';
+        quizFeedback.innerHTML = `<strong>Boa tentativa!</strong> ${explanation}`;
+      }
+
+      quizFeedback.classList.remove('hidden');
+      updateHUD();
+
+      btnNextRoundText.textContent = state.roundIndex + 1 < SCENARIOS.length ? 'Próximo Cenário' : 'Ver Resultado Final';
+      btnNextRound.classList.remove('hidden');
+    }
+
+    function nextRoundOrFinish() {
+      playClick();
+      if (state.roundIndex + 1 < SCENARIOS.length) {
+        state.roundIndex++;
+        loadRound(state.roundIndex);
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      gameScreen.classList.add('hidden');
+      resultScreen.classList.remove('hidden');
+      playSuccess();
+
+      const accuracy = state.totalAttempts > 0 ? Math.round((state.correctAttempts / state.totalAttempts) * 100) : 0;
+      document.getElementById('finalScore').textContent = state.score.toLocaleString('pt-BR');
+      document.getElementById('finalAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('finalMaxCombo').textContent = `x${state.maxCombo}`;
+
+      const rankIcon = document.getElementById('rankIcon');
+      const rankTitle = document.getElementById('rankTitle');
+      const rankDesc = document.getElementById('rankDesc');
+
+      if (accuracy >= 85) {
+        rankIcon.textContent = '🏆';
+        rankTitle.textContent = 'Diretor de Supply Chain';
+        rankDesc.textContent = 'Performance extraordinária! Você domina com maestria a priorização de estoques e a regra de Pareto.';
+      } else if (accuracy >= 65) {
+        rankIcon.textContent = '🥇';
+        rankTitle.textContent = 'Analista de Logística Sênior';
+        rankDesc.textContent = 'Ótimo trabalho! Você demonstrou ótima visão analítica sobre valor acumulado e controle de inventário.';
+      } else {
+        rankIcon.textContent = '📦';
+        rankTitle.textContent = 'Estagiário de Estoque';
+        rankDesc.textContent = 'Bom começo! Pratique mais uma vez para consolidar os cortes de 80% / 15% / 5% da Curva ABC.';
+      }
+    }
+
+    // =========================================================================
+    // REAL-TIME PARETO CHART (HTML5 Canvas)
+    // =========================================================================
+    function resizeAndDrawChart() {
+      const parent = paretoCanvas.parentElement;
+      if (!parent) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = parent.clientWidth - 16;
+      const h = parent.clientHeight - 16;
+      if (w <= 0 || h <= 0) return;
+
+      paretoCanvas.width = w * dpr;
+      paretoCanvas.height = h * dpr;
+      paretoCanvas.style.width = `${w}px`;
+      paretoCanvas.style.height = `${h}px`;
+
+      const ctx = paretoCanvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      drawPareto(ctx, w, h);
+    }
+
+    function drawPareto(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+      const items = state.currentItems;
+      if (!items.length) return;
+
+      const pad = { top: 24, right: 38, bottom: 34, left: 46 };
+      const plotW = w - pad.left - pad.right;
+      const plotH = h - pad.top - pad.bottom;
+      const maxVal = Math.max(...items.map(i => i.total), 1);
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (plotH / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(pad.left + plotW, y);
+        ctx.stroke();
+
+        // Right Y-axis (%)
+        const pctLabel = `${100 - i * 25}%`;
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(pctLabel, pad.left + plotW + 6, y + 3);
+      }
+
+      // 80% Pareto threshold line
+      const y80 = pad.top + plotH * 0.2;
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(244, 63, 94, 0.55)';
+      ctx.beginPath();
+      ctx.moveTo(pad.left, y80);
+      ctx.lineTo(pad.left + plotW, y80);
+      ctx.stroke();
+      ctx.restore();
+
+      const step = plotW / items.length;
+      const barW = Math.min(34, step * 0.62);
+
+      // Draw bars
+      items.forEach((item, idx) => {
+        const x = pad.left + step * idx + (step - barW) / 2;
+        const barH = (item.total / maxVal) * plotH;
+        const y = pad.top + plotH - barH;
+
+        let color = 'rgba(100, 116, 139, 0.55)';
+        if (item.userClass === 'A') color = '#f43f5e';
+        else if (item.userClass === 'B') color = '#f59e0b';
+        else if (item.userClass === 'C') color = '#10b981';
+
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(x, y, barW, barH, [6, 6, 0, 0]);
+        } else {
+          // Fallback para navegadores sem suporte a roundRect
+          ctx.rect(x, y, barW, barH);
+        }
+        ctx.fill();
+
+        // X-axis label
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = 'bold 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`#${idx + 1}`, x + barW / 2, pad.top + plotH + 16);
+      });
+
+      // No modo sem dicas, a curva só mostra os itens já classificados
+      // (evita entregar a resposta antes da jogada).
+      const curveItems = items
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => state.showHints || item.status === 'correct');
+
+      // Draw cumulative curve (%)
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      curveItems.forEach(({ item, idx }, n) => {
+        const cx = pad.left + step * idx + step / 2;
+        const cy = pad.top + plotH - (Math.min(item.cumPct, 100) / 100) * plotH;
+        if (n === 0) ctx.moveTo(cx, cy);
+        else ctx.lineTo(cx, cy);
+      });
+      ctx.stroke();
+
+      // Curve points
+      curveItems.forEach(({ item, idx }) => {
+        const cx = pad.left + step * idx + step / 2;
+        const cy = pad.top + plotH - (Math.min(item.cumPct, 100) / 100) * plotH;
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+
+      // Left Y-axis max label
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(`R$ ${(maxVal / 1000).toFixed(0)}k`, pad.left - 6, pad.top + 4);
+      ctx.fillText('R$ 0', pad.left - 6, pad.top + plotH + 3);
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.getElementById('btnStartNormal').addEventListener('click', startGame);
+    document.getElementById('btnGoToQuiz').addEventListener('click', openQuizPhase);
+    document.getElementById('btnNextRound').addEventListener('click', nextRoundOrFinish);
+    document.getElementById('btnPlayAgain').addEventListener('click', startGame);
+
+    // =========================================================================
+    // QR CODE EXPORT & SHARE MODAL
+    // =========================================================================
+    const qrModal = document.getElementById('qrModal');
+    const qrOpenBtn = document.getElementById('qrOpenBtn');
+    const qrOpenBtnResults = document.getElementById('qrOpenBtnResults');
+    const qrCloseBtn = document.getElementById('qrCloseBtn');
+    const qrUrlInput = document.getElementById('qrUrlInput');
+    const qrcodeContainer = document.getElementById('qrcodeContainer');
+    const qrCopyBtn = document.getElementById('qrCopyBtn');
+    const qrDownloadBtn = document.getElementById('qrDownloadBtn');
+
+    function renderQRCode(url) {
+      const targetUrl = (url || '').trim() || window.location.href;
+      qrcodeContainer.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(qrcodeContainer, {
+          text: targetUrl,
+          width: 192,
+          height: 192,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }
+    }
+
+    function openQrModal() {
+      playClick();
+      qrUrlInput.value = window.location.href;
+      renderQRCode(qrUrlInput.value);
+      qrModal.classList.remove('hidden');
+      qrModal.classList.add('flex');
+    }
+
+    function closeQrModal() {
+      playClick();
+      qrModal.classList.add('hidden');
+      qrModal.classList.remove('flex');
+    }
+
+    qrOpenBtn.addEventListener('click', openQrModal);
+    qrOpenBtnResults.addEventListener('click', openQrModal);
+    qrCloseBtn.addEventListener('click', closeQrModal);
+    qrModal.addEventListener('click', (e) => {
+      if (e.target === qrModal) closeQrModal();
+    });
+
+    qrUrlInput.addEventListener('input', (e) => {
+      renderQRCode(e.target.value);
+    });
+
+    qrCopyBtn.addEventListener('click', () => {
+      try {
+        qrUrlInput.select();
+        qrUrlInput.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        playSuccess();
+        showToast('Link copiado para a área de transferência!', 'success');
+      } catch (err) {
+        showToast('Não foi possível copiar o link.', 'error');
+      }
+    });
+
+    qrDownloadBtn.addEventListener('click', () => {
+      try {
+        const canvas = qrcodeContainer.querySelector('canvas');
+        const img = qrcodeContainer.querySelector('img');
+        const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
+        if (!dataUrl) {
+          showToast('QR Code ainda não foi gerado.', 'error');
+          return;
+        }
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = 'qrcode-desafio-curva-abc.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        playSuccess();
+        showToast('QR Code baixado em PNG!', 'success');
+      } catch (err) {
+        showToast('Erro ao baixar o QR Code.', 'error');
+      }
+    });
+
+    document.getElementById('soundToggle').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIconOn').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('soundIconOff').classList.toggle('hidden', soundEnabled);
+    });
+
+    window.addEventListener('resize', () => {
+      if (!gameScreen.classList.contains('hidden')) {
+        resizeAndDrawChart();
+      }
+    });
+  </script>
+</body>
+</html>
+</body></html>
